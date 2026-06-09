@@ -66,6 +66,36 @@ select {
     outline-offset: 2px;
   }
 
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 60;
+    transform: translateY(-120%);
+    transition: transform 150ms ease-in-out;
+    background: #ffffff;
+    border: 1px solid #14532d;
+    border-radius: 999px;
+    color: #14532d;
+    padding: 0.65rem 1rem;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(20, 83, 45, 0.35);
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #14532d;
+    outline-offset: 2px;
+  }
+
   .nav-button-active {
     background: #14532d;
     color: #fff;

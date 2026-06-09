@@ -34,6 +34,10 @@ const recommendationMap = {
   ],
 };
 
+const WEEKLY_GOAL_RATIO = 0.05;
+const MIN_WEEKLY_GOAL_KG = 15;
+const REDUCTION_POTENTIAL_RATIO = 0.14;
+
 /**
  * Build a prioritized recommendation list based on the current highest emission source.
  * @param {{highestSource:{key:string,value:number}}} result
@@ -41,13 +45,11 @@ const recommendationMap = {
  */
 export function buildRecommendations(result) {
   const primary = result.highestSource.key;
-  const ordered = [
-    ...recommendationMap[primary].map((text) => ({
-      title: `${sourceLabels[primary]} priority`,
-      text,
-      focus: primary,
-    })),
-  ];
+  const ordered = recommendationMap[primary].map((text) => ({
+    title: `${sourceLabels[primary]} priority`,
+    text: `Based on your current assessment, ${text.toLowerCase()}`,
+    focus: primary,
+  }));
 
   Object.keys(recommendationMap)
     .filter((key) => key !== primary)
@@ -60,6 +62,61 @@ export function buildRecommendations(result) {
     });
 
   return ordered.slice(0, 7);
+}
+
+/**
+ * Build a short list of the top 3 actions for the highest emission source.
+ * @param {{highestSource:{key:string,value:number}}} result
+ * @returns {Array<{title:string,text:string,focus:string,key:string}>}
+ */
+export function buildTopActions(result) {
+  const primary = result.highestSource.key;
+  return recommendationMap[primary].slice(0, 3).map((text, index) => ({
+    focus: primary,
+    title: `Top action ${index + 1}`,
+    text,
+    key: `${primary}-${index}`,
+  }));
+}
+
+/**
+ * Return a personalized insight string based on the user's score and dominant source.
+ * @param {{ecoScore:number,category:string,highestSource:{key:string}}} result
+ * @returns {string}
+ */
+export function getScoreInsight(result) {
+  const { ecoScore, category, highestSource } = result;
+  if (ecoScore >= 75) {
+    return `Excellent momentum. Your ${category.toLowerCase()} footprint is strong — keep tracking your progress and maintaining gains in ${sourceLabels[highestSource.key]}.`;
+  }
+  if (ecoScore >= 45) {
+    return `Solid baseline. Your ${category.toLowerCase()} footprint can improve quickly by targeting ${sourceLabels[highestSource.key]} with weekly actions.`;
+  }
+  return `High-impact opportunity. A few weekly changes in ${sourceLabels[highestSource.key]} can create measurable carbon reduction.`;
+}
+
+/**
+ * Estimate a weekly reduction goal that aligns with a modest annual improvement.
+ * @param {{total:number}} result
+ * @returns {{weeklyKg:number,description:string}}
+ */
+export function estimateWeeklyGoal(result) {
+  const annualTarget = Math.max(Math.round(result.total * WEEKLY_GOAL_RATIO), MIN_WEEKLY_GOAL_KG * 52);
+  const weeklyKg = Math.max(MIN_WEEKLY_GOAL_KG, Math.round(annualTarget / 52));
+  return {
+    weeklyKg,
+    description: `Aim to lower your footprint by about ${weeklyKg} kg CO2e each week to create healthy, trackable momentum.`,
+  };
+}
+
+/**
+ * Estimate carbon reduction potential from focusing on the largest emission source.
+ * @param {{highestSource:{key:string,value:number}}} result
+ * @returns {string}
+ */
+export function getReductionPotential(result) {
+  const potentialKg = Math.round(result.highestSource.value * REDUCTION_POTENTIAL_RATIO);
+  return `Your top source could deliver about ${potentialKg} kg CO2e of annual reduction when you apply focused actions.`;
 }
 
 /**

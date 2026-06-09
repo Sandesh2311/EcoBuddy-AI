@@ -1,52 +1,17 @@
-export const defaultAssessment = {
-  transportation: {
-    dailyDistanceKm: 12,
-    vehicleType: 'bus',
-  },
-  electricity: {
-    monthlyKwh: 180,
-    acHoursPerDay: 3,
-    appliances: 8,
-  },
-  food: {
-    dietType: 'vegetarian',
-  },
-  flights: {
-    flightsPerYear: 1,
-  },
-  lifestyle: {
-    plasticUsage: 'medium',
-    waterUsage: 'mindful',
-  },
-};
-
-const transportFactorsKgPerKm = {
-  walking: 0,
-  bicycle: 0,
-  bike: 0.075,
-  car: 0.192,
-  bus: 0.089,
-  metro: 0.041,
-};
-
-const dietAnnualKg = {
-  vegan: 900,
-  vegetarian: 1200,
-  mixed: 1900,
-  heavyMeat: 2800,
-};
-
-const plasticAnnualKg = {
-  low: 60,
-  medium: 140,
-  high: 260,
-};
-
-const waterAnnualKg = {
-  conservative: 30,
-  mindful: 70,
-  excessive: 150,
-};
+import {
+  DEFAULT_ASSESSMENT,
+  DIET_ANNUAL_KG,
+  FLIGHT_EMISSION_FACTOR_KG,
+  FOOTPRINT_CATEGORY_THRESHOLDS,
+  GRID_EMISSION_FACTOR_KG_PER_KWH,
+  PLASTIC_ANNUAL_KG,
+  TRANSPORT_FACTORS_KG_PER_KM,
+  WATER_ANNUAL_KG,
+  WORK_DAYS_PER_YEAR,
+  AC_EMISSION_FACTOR_KG_PER_HOUR,
+  STANDBY_EMISSION_PER_APPLIANCE_MONTH,
+  ECO_SCORE_BASELINE_KG,
+} from '../constants/emissionFactors';
 
 export const vehicleOptions = [
   { value: 'walking', label: 'Walking' },
@@ -76,90 +41,111 @@ export const waterOptions = [
   { value: 'excessive', label: 'Excessive' },
 ];
 
-const round = (value) => Math.round(value * 10) / 10;
+function roundValue(value) {
+  return Math.round(value * 10) / 10;
+}
 
-/**
- * Round and format emission values consistently.
- * @param {number} value
- * @returns {number}
- */
-
-export function calculateTransportation(transportation) {
-  const distance = Number(transportation.dailyDistanceKm) || 0;
-  const factor = transportFactorsKgPerKm[transportation.vehicleType] ?? 0;
-  return round(distance * factor * 260);
+function parseNumericValue(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
 }
 
 /**
- * Estimate annual electricity and cooling emissions from household usage.
- * @param {{monthlyKwh:number, acHoursPerDay:number, appliances:number}} electricity
+ * Estimate annual transportation emissions based on daily travel habits.
+ * @param {{dailyDistanceKm:number,vehicleType:string}} transportation
+ * @returns {number}
+ */
+export function calculateTransportation(transportation) {
+  const distance = parseNumericValue(transportation.dailyDistanceKm);
+  const factor = TRANSPORT_FACTORS_KG_PER_KM[transportation.vehicleType] ?? 0;
+  return roundValue(distance * factor * WORK_DAYS_PER_YEAR);
+}
+
+/**
+ * Estimate annual household emissions from electricity and cooling use.
+ * @param {{monthlyKwh:number,acHoursPerDay:number,appliances:number}} electricity
  * @returns {number}
  */
 export function calculateElectricity(electricity) {
-  const monthlyKwh = Number(electricity.monthlyKwh) || 0;
-  const acHours = Number(electricity.acHoursPerDay) || 0;
-  const appliances = Number(electricity.appliances) || 0;
-  const gridEmissions = monthlyKwh * 12 * 0.71;
-  const acLoad = acHours * 365 * 0.85;
-  const standbyLoad = appliances * 12;
-  return round(gridEmissions + acLoad + standbyLoad);
+  const monthlyKwh = parseNumericValue(electricity.monthlyKwh);
+  const acHours = parseNumericValue(electricity.acHoursPerDay);
+  const appliances = parseNumericValue(electricity.appliances);
+
+  const gridEmissions = monthlyKwh * 12 * GRID_EMISSION_FACTOR_KG_PER_KWH;
+  const acEmissions = acHours * 365 * AC_EMISSION_FACTOR_KG_PER_HOUR;
+  const applianceEmissions = appliances * STANDBY_EMISSION_PER_APPLIANCE_MONTH;
+
+  return roundValue(gridEmissions + acEmissions + applianceEmissions);
 }
 
 /**
- * Return an annual food emission estimate based on diet type.
+ * Return annual food emissions for the chosen dietary pattern.
  * @param {{dietType:string}} food
  * @returns {number}
  */
 export function calculateDiet(food) {
-  return dietAnnualKg[food.dietType] ?? dietAnnualKg.mixed;
+  return DIET_ANNUAL_KG[food.dietType] ?? DIET_ANNUAL_KG.mixed;
 }
 
 /**
- * Return flight emissions based on annual flight count.
+ * Estimate annual emissions for flight travel.
  * @param {{flightsPerYear:number}} flights
  * @returns {number}
  */
 export function calculateFlights(flights) {
-  const count = Number(flights.flightsPerYear) || 0;
-  return round(count * 250);
+  const count = parseNumericValue(flights.flightsPerYear);
+  return roundValue(count * FLIGHT_EMISSION_FACTOR_KG);
 }
 
 /**
- * Return lifestyle emissions from plastic use and water habits.
- * @param {{plasticUsage:string, waterUsage:string}} lifestyle
+ * Estimate lifestyle emissions from plastic and water habits.
+ * @param {{plasticUsage:string,waterUsage:string}} lifestyle
  * @returns {number}
  */
 export function calculateLifestyle(lifestyle) {
-  const plastic = plasticAnnualKg[lifestyle.plasticUsage] ?? plasticAnnualKg.medium;
-  const water = waterAnnualKg[lifestyle.waterUsage] ?? waterAnnualKg.mindful;
-  return round(plastic + water);
+  const plastic = PLASTIC_ANNUAL_KG[lifestyle.plasticUsage] ?? PLASTIC_ANNUAL_KG.medium;
+  const water = WATER_ANNUAL_KG[lifestyle.waterUsage] ?? WATER_ANNUAL_KG.mindful;
+  return roundValue(plastic + water);
 }
 
 /**
- * Return the footprint category for a total annual emission estimate.
+ * Categorize an annual footprint into a simple guidance tier.
  * @param {number} totalKg
  * @returns {'Low'|'Moderate'|'High'}
  */
 export function getFootprintCategory(totalKg) {
-  if (totalKg < 2500) return 'Low';
-  if (totalKg < 5500) return 'Moderate';
+  if (totalKg < FOOTPRINT_CATEGORY_THRESHOLDS.low) {
+    return 'Low';
+  }
+
+  if (totalKg < FOOTPRINT_CATEGORY_THRESHOLDS.moderate) {
+    return 'Moderate';
+  }
+
   return 'High';
 }
 
 /**
- * Calculate a normalized eco score from 0 to 100.
+ * Convert a total annual emission estimate into a 0-100 eco score.
  * @param {number} totalKg
  * @returns {number}
  */
 export function calculateEcoScore(totalKg) {
-  const score = 100 - (totalKg / 7500) * 100;
+  const score = 100 - (totalKg / ECO_SCORE_BASELINE_KG) * 100;
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
+function getHighestSource(breakdown) {
+  return Object.entries(breakdown).reduce(
+    (best, [key, value]) => (value > best.value ? { key, value } : best),
+    { key: '', value: 0 },
+  );
+}
+
 /**
- * Calculate the full footprint report for the current assessment.
- * @param {{transportation: object, electricity: object, food: object, flights: object, lifestyle: object}} assessment
- * @returns {{total:number, totalTonnes:number, category:string, ecoScore:number, breakdown:object, highestSource:{key:string,value:number}}}
+ * Produce the complete footprint profile and highest contributor for the assessment.
+ * @param {{transportation:object,electricity:object,food:object,flights:object,lifestyle:object}} assessment
+ * @returns {{total:number,totalTonnes:number,category:string,ecoScore:number,breakdown:object,highestSource:{key:string,value:number}}}
  */
 export function calculateFootprint(assessment) {
   const breakdown = {
@@ -170,28 +156,22 @@ export function calculateFootprint(assessment) {
     lifestyle: calculateLifestyle(assessment.lifestyle),
   };
 
-  const total = round(Object.values(breakdown).reduce((sum, value) => sum + value, 0));
+  const total = roundValue(Object.values(breakdown).reduce((sum, value) => sum + value, 0));
   const ecoScore = calculateEcoScore(total);
-  const highestSource = Object.entries(breakdown).sort((a, b) => b[1] - a[1])[0];
+  const highestSource = getHighestSource(breakdown);
 
   return {
     total,
-    totalTonnes: round(total / 1000),
+    totalTonnes: roundValue(total / 1000),
     category: getFootprintCategory(total),
     ecoScore,
     breakdown,
-    highestSource: {
-      key: highestSource[0],
-      value: highestSource[1],
-    },
+    highestSource,
   };
 }
 
-/**
- * Format a numeric value as kilograms of CO2 equivalent.
- * @param {number|string} value
- * @returns {string}
- */
 export function formatKg(value) {
   return `${Number(value).toLocaleString(undefined, { maximumFractionDigits: 1 })} kg CO2e`;
 }
+
+export const defaultAssessment = DEFAULT_ASSESSMENT;

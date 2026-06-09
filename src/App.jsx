@@ -34,6 +34,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,#e0f7ea,transparent_34%),linear-gradient(135deg,#f8fffb_0%,#edf7f5_48%,#fff8ed_100%)] text-ink">
+      <a
+        href="#main-content"
+        className="skip-link"
+      >
+        Skip to main content
+      </a>
       <header className="sticky top-0 z-50 border-b border-white/60 bg-white/75 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Primary navigation">
           <button
@@ -99,11 +105,17 @@ export default function App() {
         )}
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <ErrorBoundary>
           <CurrentPage {...eco} navigate={navigate} />
         </ErrorBoundary>
       </main>
+
+      <footer className="border-t border-white/70 bg-white/75 py-4">
+        <div className="mx-auto max-w-7xl px-4 text-sm text-slate-600 sm:px-6 lg:px-8">
+          EcoBuddy AI provides accessible carbon footprint tracking and reduction guidance for everyday users.
+        </div>
+      </footer>
     </div>
   );
 }

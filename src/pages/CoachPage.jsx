@@ -112,7 +112,8 @@ export default function CoachPage({ assessment, result, chatMessages, setChatMes
                     key={prompt}
                     type="button"
                     onClick={() => sendMessage(prompt)}
-                    className="rounded-full border border-forest/15 bg-white/70 px-3 py-2 text-xs font-bold text-forest transition hover:bg-mint focus:outline-none focus:ring-2 focus:ring-forest"
+                    aria-label={`Prompt: ${prompt}`}
+                    className="rounded-full border border-forest/15 bg-white/70 px-3 py-2 text-xs font-bold text-forest transition hover:bg-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
                   >
                     {prompt}
                   </button>
@@ -178,9 +179,13 @@ export default function CoachPage({ assessment, result, chatMessages, setChatMes
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask about travel, diet, energy, or weekly habits..."
-                className="min-h-11 flex-1 rounded-lg border border-slate-200 bg-white px-4 text-base font-semibold outline-none focus:ring-2 focus:ring-forest"
+                aria-describedby="coachMessageHelp"
+                className="min-h-11 flex-1 rounded-lg border border-slate-200 bg-white px-4 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
               />
-              <Button type="submit" disabled={loading || !input.trim()} className="disabled:cursor-not-allowed disabled:opacity-50">
+              <p id="coachMessageHelp" className="sr-only">
+                Send a question to EcoBuddy for personalized sustainability advice.
+              </p>
+              <Button type="submit" disabled={loading || !input.trim()} className="disabled:cursor-not-allowed disabled:opacity-50" aria-label="Send chat message">
                 <Send size={17} aria-hidden="true" />
                 <span className="hidden sm:inline">Send</span>
               </Button>

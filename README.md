@@ -150,3 +150,14 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ### Coverage Report
 
 [Coverage Screenshot](./screenshots/coverage.png)
+
+## Engineering Highlights
+
+- 31 Automated Tests
+- 90.96% Coverage
+- Error Boundary Protection
+- Accessibility-first Design
+- AI Response Fallback System
+- Carbon Calculation Engine
+- Modular React Architecture
+- Responsive Design

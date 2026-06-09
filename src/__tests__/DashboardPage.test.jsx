@@ -38,7 +38,9 @@ describe('DashboardPage', () => {
     );
 
     expect(screen.getByText('Your carbon intelligence hub')).toBeInTheDocument();
-    expect(screen.getByText('Personalized recommendations')).toBeInTheDocument();
+    expect(screen.getByText('Why this matters')).toBeInTheDocument();
+    expect(screen.getByText('Top 3 Actions For You')).toBeInTheDocument();
+    expect(screen.getByText('More personalized recommendations')).toBeInTheDocument();
     expect(screen.getByText('Weekly challenges')).toBeInTheDocument();
 
     const checkbox = screen.getByRole('checkbox', { name: /No Plastic Day/i });
