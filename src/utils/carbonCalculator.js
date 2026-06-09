@@ -78,12 +78,23 @@ export const waterOptions = [
 
 const round = (value) => Math.round(value * 10) / 10;
 
+/**
+ * Round and format emission values consistently.
+ * @param {number} value
+ * @returns {number}
+ */
+
 export function calculateTransportation(transportation) {
   const distance = Number(transportation.dailyDistanceKm) || 0;
   const factor = transportFactorsKgPerKm[transportation.vehicleType] ?? 0;
   return round(distance * factor * 260);
 }
 
+/**
+ * Estimate annual electricity and cooling emissions from household usage.
+ * @param {{monthlyKwh:number, acHoursPerDay:number, appliances:number}} electricity
+ * @returns {number}
+ */
 export function calculateElectricity(electricity) {
   const monthlyKwh = Number(electricity.monthlyKwh) || 0;
   const acHours = Number(electricity.acHoursPerDay) || 0;
@@ -94,32 +105,62 @@ export function calculateElectricity(electricity) {
   return round(gridEmissions + acLoad + standbyLoad);
 }
 
+/**
+ * Return an annual food emission estimate based on diet type.
+ * @param {{dietType:string}} food
+ * @returns {number}
+ */
 export function calculateDiet(food) {
   return dietAnnualKg[food.dietType] ?? dietAnnualKg.mixed;
 }
 
+/**
+ * Return flight emissions based on annual flight count.
+ * @param {{flightsPerYear:number}} flights
+ * @returns {number}
+ */
 export function calculateFlights(flights) {
   const count = Number(flights.flightsPerYear) || 0;
   return round(count * 250);
 }
 
+/**
+ * Return lifestyle emissions from plastic use and water habits.
+ * @param {{plasticUsage:string, waterUsage:string}} lifestyle
+ * @returns {number}
+ */
 export function calculateLifestyle(lifestyle) {
   const plastic = plasticAnnualKg[lifestyle.plasticUsage] ?? plasticAnnualKg.medium;
   const water = waterAnnualKg[lifestyle.waterUsage] ?? waterAnnualKg.mindful;
   return round(plastic + water);
 }
 
+/**
+ * Return the footprint category for a total annual emission estimate.
+ * @param {number} totalKg
+ * @returns {'Low'|'Moderate'|'High'}
+ */
 export function getFootprintCategory(totalKg) {
   if (totalKg < 2500) return 'Low';
   if (totalKg < 5500) return 'Moderate';
   return 'High';
 }
 
+/**
+ * Calculate a normalized eco score from 0 to 100.
+ * @param {number} totalKg
+ * @returns {number}
+ */
 export function calculateEcoScore(totalKg) {
   const score = 100 - (totalKg / 7500) * 100;
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
+/**
+ * Calculate the full footprint report for the current assessment.
+ * @param {{transportation: object, electricity: object, food: object, flights: object, lifestyle: object}} assessment
+ * @returns {{total:number, totalTonnes:number, category:string, ecoScore:number, breakdown:object, highestSource:{key:string,value:number}}}
+ */
 export function calculateFootprint(assessment) {
   const breakdown = {
     transportation: calculateTransportation(assessment.transportation),
@@ -146,6 +187,11 @@ export function calculateFootprint(assessment) {
   };
 }
 
+/**
+ * Format a numeric value as kilograms of CO2 equivalent.
+ * @param {number|string} value
+ * @returns {string}
+ */
 export function formatKg(value) {
   return `${Number(value).toLocaleString(undefined, { maximumFractionDigits: 1 })} kg CO2e`;
 }

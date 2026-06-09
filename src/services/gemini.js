@@ -183,6 +183,11 @@ const KEYWORD_RESPONSES = [
   { pattern: /\bsustainable\b/, text: 'Sustainable choices are those that reduce waste, save resources, and lower environmental impact.' },
 ];
 
+/**
+ * Match a normalized user question to a nearest predefined answer.
+ * @param {string} normalizedMessage
+ * @returns {string|null}
+ */
 function getFuzzyResponse(normalizedMessage) {
   const normalizedKeys = Object.keys(PREDEFINED_RESPONSES);
   const inputTokens = normalizedMessage.split(' ');
@@ -213,6 +218,11 @@ const RETRYABLE_STATUS_CODES = new Set([429, 500, 502, 503, 504]);
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/**
+ * Normalize text for local keyword matching and fuzzy matching.
+ * @param {string} message
+ * @returns {string}
+ */
 function normalizeUserMessage(message) {
   return message
     .trim()
@@ -223,6 +233,11 @@ function normalizeUserMessage(message) {
     .trim();
 }
 
+/**
+ * Return a matching local response from predefined data or keyword patterns.
+ * @param {string} message
+ * @returns {{text:string,fallback:boolean}|string|null}
+ */
 function getLocalResponse(message) {
   const normalized = normalizeUserMessage(message);
   if (!normalized) {
@@ -247,6 +262,15 @@ function getLocalResponse(message) {
   return null;
 }
 
+export { getLocalResponse };
+
+/**
+ * Build a Gemini prompt that incorporates assessment context and current recommendations.
+ * @param {string} message
+ * @param {object} assessment
+ * @param {object} result
+ * @returns {string}
+ */
 function buildContextPrompt(message, assessment, result) {
   const recommendations = buildRecommendations(result)
     .map((item) => `- ${item.title}: ${item.text}`)
@@ -278,6 +302,11 @@ User question: ${message}
 `;
 }
 
+/**
+ * Return either a local fallback response or a live Gemini coaching response.
+ * @param {{message:string,assessment:object,result:object}} params
+ * @returns {Promise<{text:string,fallback:boolean}>}
+ */
 export async function askGemini({ message, assessment, result }) {
   const localResponse = getLocalResponse(message);
   if (localResponse) {

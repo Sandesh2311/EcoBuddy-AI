@@ -123,7 +123,10 @@ export default function CoachPage({ assessment, result, chatMessages, setChatMes
             <div
               ref={listRef}
               className="h-[29rem] overflow-y-auto p-5"
+              role="log"
               aria-live="polite"
+              aria-atomic="false"
+              aria-busy={loading}
               aria-label="Chat messages"
             >
               <div className="grid gap-4">

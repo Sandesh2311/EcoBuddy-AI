@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage';
 import AssessmentPage from './pages/AssessmentPage';
 import DashboardPage from './pages/DashboardPage';
 import CoachPage from './pages/CoachPage';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const pages = [
   { id: 'home', label: 'Home', icon: Home },
@@ -59,6 +60,7 @@ export default function App() {
                 type="button"
                 onClick={() => navigate(page.id)}
                 className={`nav-button ${activePage === page.id ? 'nav-button-active' : ''}`}
+                aria-current={activePage === page.id ? 'page' : undefined}
               >
                 <page.icon size={17} aria-hidden="true" />
                 {page.label}
@@ -86,6 +88,7 @@ export default function App() {
                   type="button"
                   onClick={() => navigate(page.id)}
                   className={`nav-button justify-start ${activePage === page.id ? 'nav-button-active' : ''}`}
+                  aria-current={activePage === page.id ? 'page' : undefined}
                 >
                   <page.icon size={17} aria-hidden="true" />
                   {page.label}
@@ -97,7 +100,9 @@ export default function App() {
       </header>
 
       <main>
-        <CurrentPage {...eco} navigate={navigate} />
+        <ErrorBoundary>
+          <CurrentPage {...eco} navigate={navigate} />
+        </ErrorBoundary>
       </main>
     </div>
   );

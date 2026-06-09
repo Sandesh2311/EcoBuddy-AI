@@ -34,6 +34,11 @@ const recommendationMap = {
   ],
 };
 
+/**
+ * Build a prioritized recommendation list based on the current highest emission source.
+ * @param {{highestSource:{key:string,value:number}}} result
+ * @returns {Array<{title:string,text:string,focus:string}>}
+ */
 export function buildRecommendations(result) {
   const primary = result.highestSource.key;
   const ordered = [
@@ -57,6 +62,12 @@ export function buildRecommendations(result) {
   return ordered.slice(0, 7);
 }
 
+/**
+ * Provide a short human-readable score narrative for the dashboard.
+ * @param {number} score
+ * @param {string} category
+ * @returns {string}
+ */
 export function getScoreExplanation(score, category) {
   if (score >= 75) {
     return `Excellent momentum. Your footprint is in the ${category.toLowerCase()} range, so the next win is consistency.`;
