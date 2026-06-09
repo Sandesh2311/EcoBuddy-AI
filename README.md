@@ -139,3 +139,14 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 
 ### AI Coach
 ![AI Coach](./screenshots/ai-coach.png)
+
+## Testing & Quality Assurance
+
+- 31 Automated Tests
+- Vitest + React Testing Library
+- 90.96% Statement Coverage
+- 90.38% Branch Coverage
+
+### Coverage Report
+
+[Coverage Screenshot](./screenshots/coverage.png)
