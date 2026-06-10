@@ -1,61 +1,83 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { weeklyChallenges } from '../data/challenges';
-import { calculateFootprint, defaultAssessment } from '../utils/carbonCalculator';
-import { buildRecommendations } from '../utils/recommendations';
-
-const STORAGE_KEY = 'ecobuddy-state-v1';
+import { STORAGE_KEY, MAX_CHAT_HISTORY, MAX_ASSESSMENT_HISTORY } from '../config/appConfig';
+import { useAssessment } from './useAssessment';
+import { useCoach } from './useCoach';
+import { useRecommendations } from './useRecommendations';
+import { sanitizeSavedState } from '../utils/inputValidation';
 
 const defaultCompleted = Object.fromEntries(weeklyChallenges.map((challenge) => [challenge.id, false]));
 
 function loadState() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return null;
-    return JSON.parse(stored);
+    return stored ? sanitizeSavedState(JSON.parse(stored)) : null;
   } catch {
     return null;
   }
 }
 
+function createHistoryEntry(assessment, result) {
+  return {
+    recordedAt: new Date().toISOString(),
+    assessment,
+    total: result.total,
+    totalTonnes: result.totalTonnes,
+    category: result.category,
+    ecoScore: result.ecoScore,
+    highestSource: result.highestSource,
+  };
+}
+
+function shouldAddHistory(currentHistory, nextEntry) {
+  const lastEntry = currentHistory[currentHistory.length - 1];
+  if (!lastEntry) {
+    return true;
+  }
+  return (
+    lastEntry.total !== nextEntry.total ||
+    lastEntry.category !== nextEntry.category ||
+    lastEntry.highestSource.key !== nextEntry.highestSource.key
+  );
+}
+
+/**
+ * Consolidated application state for assessment, recommendations, coach, and challenges.
+ */
 export function useEcoBuddy() {
   const saved = loadState();
-  const [assessment, setAssessment] = useState(saved?.assessment ?? defaultAssessment);
-  const [completedChallenges, setCompletedChallenges] = useState(
-    saved?.completedChallenges ?? defaultCompleted,
-  );
-  const [chatMessages, setChatMessages] = useState(
-    saved?.chatMessages ?? [
-      {
-        id: 'welcome',
-        role: 'assistant',
-        text: 'Hi, I am EcoBuddy AI. Complete the assessment, then ask me how to reduce your footprint.',
-      },
-    ],
-  );
 
-  const result = useMemo(() => calculateFootprint(assessment), [assessment]);
-  const recommendations = useMemo(() => buildRecommendations(result), [result]);
+  const assessmentState = useAssessment(saved?.assessment);
+  const coachState = useCoach({
+    assessment: assessmentState.assessment,
+    result: assessmentState.result,
+    initialMessages: saved?.chatMessages,
+  });
+  const recommendationState = useRecommendations(assessmentState.result);
+  const [completedChallenges, setCompletedChallenges] = useState(saved?.completedChallenges ?? defaultCompleted);
+  const [assessmentHistory, setAssessmentHistory] = useState(saved?.assessmentHistory ?? []);
+
+  useEffect(() => {
+    const nextEntry = createHistoryEntry(assessmentState.assessment, assessmentState.result);
+    setAssessmentHistory((current) => {
+      if (!shouldAddHistory(current, nextEntry)) {
+        return current;
+      }
+      return [...current, nextEntry].slice(-MAX_ASSESSMENT_HISTORY);
+    });
+  }, [assessmentState.assessment, assessmentState.result]);
 
   useEffect(() => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        assessment,
+        assessment: assessmentState.assessment,
         completedChallenges,
-        chatMessages: chatMessages.slice(-12),
+        chatMessages: coachState.chatMessages.slice(-MAX_CHAT_HISTORY),
+        assessmentHistory,
       }),
     );
-  }, [assessment, completedChallenges, chatMessages]);
-
-  function updateAssessment(section, field, value) {
-    setAssessment((current) => ({
-      ...current,
-      [section]: {
-        ...current[section],
-        [field]: value,
-      },
-    }));
-  }
+  }, [assessmentState.assessment, completedChallenges, coachState.chatMessages, assessmentHistory]);
 
   function toggleChallenge(id) {
     setCompletedChallenges((current) => ({
@@ -64,19 +86,27 @@ export function useEcoBuddy() {
     }));
   }
 
-  function resetAssessment() {
-    setAssessment(defaultAssessment);
-  }
-
   return {
-    assessment,
-    updateAssessment,
-    resetAssessment,
-    result,
-    recommendations,
+    assessment: assessmentState.assessment,
+    updateAssessment: assessmentState.updateAssessment,
+    resetAssessment: assessmentState.resetAssessment,
+    result: assessmentState.result,
+    recommendations: recommendationState.recommendations,
+    topActions: recommendationState.topActions,
+    scoreInsight: recommendationState.scoreInsight,
+    weeklyGoal: recommendationState.weeklyGoal,
+    reductionPotential: recommendationState.reductionPotential,
+    assessmentHistory,
     completedChallenges,
     toggleChallenge,
-    chatMessages,
-    setChatMessages,
+    chatMessages: coachState.chatMessages,
+    setChatMessages: coachState.setChatMessages,
+    listRef: coachState.listRef,
+    input: coachState.input,
+    setInput: coachState.setInput,
+    loading: coachState.loading,
+    error: coachState.error,
+    sendMessage: coachState.sendMessage,
+    handleSubmit: coachState.handleSubmit,
   };
 }

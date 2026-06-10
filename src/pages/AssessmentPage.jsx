@@ -4,6 +4,7 @@ import Card from '../components/Card';
 import EcoScoreRing from '../components/EcoScoreRing';
 import { NumberField, SelectField } from '../components/FormControls';
 import SectionHeader from '../components/SectionHeader';
+import SectionPanel from '../components/SectionPanel';
 import {
   dietOptions,
   plasticOptions,
@@ -33,8 +34,7 @@ export default function AssessmentPage({ assessment, updateAssessment, resetAsse
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]">
           <div className="grid gap-5">
-            <Card as="section">
-              <h3 className="text-xl font-black">Transportation</h3>
+            <SectionPanel title="Transportation">
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <NumberField
                   id="dailyDistance"
@@ -51,10 +51,9 @@ export default function AssessmentPage({ assessment, updateAssessment, resetAsse
                   onChange={(value) => updateAssessment('transportation', 'vehicleType', value)}
                 />
               </div>
-            </Card>
+            </SectionPanel>
 
-            <Card as="section">
-              <h3 className="text-xl font-black">Electricity</h3>
+            <SectionPanel title="Electricity">
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 <NumberField
                   id="monthlyKwh"
@@ -77,36 +76,29 @@ export default function AssessmentPage({ assessment, updateAssessment, resetAsse
                   onChange={(value) => updateAssessment('electricity', 'appliances', value)}
                 />
               </div>
-            </Card>
+            </SectionPanel>
 
             <div className="grid gap-5 md:grid-cols-3">
-              <Card as="section">
-                <h3 className="text-xl font-black">Food</h3>
-                <div className="mt-5">
-                  <SelectField
-                    id="dietType"
-                    label="Diet pattern"
-                    value={assessment.food.dietType}
-                    options={dietOptions}
-                    onChange={(value) => updateAssessment('food', 'dietType', value)}
-                  />
-                </div>
-              </Card>
+              <SectionPanel title="Food">
+                <SelectField
+                  id="dietType"
+                  label="Diet pattern"
+                  value={assessment.food.dietType}
+                  options={dietOptions}
+                  onChange={(value) => updateAssessment('food', 'dietType', value)}
+                />
+              </SectionPanel>
 
-              <Card as="section">
-                <h3 className="text-xl font-black">Flights</h3>
-                <div className="mt-5">
-                  <NumberField
-                    id="flights"
-                    label="Flights per year"
-                    value={assessment.flights.flightsPerYear}
-                    onChange={(value) => updateAssessment('flights', 'flightsPerYear', value)}
-                  />
-                </div>
-              </Card>
+              <SectionPanel title="Flights">
+                <NumberField
+                  id="flights"
+                  label="Flights per year"
+                  value={assessment.flights.flightsPerYear}
+                  onChange={(value) => updateAssessment('flights', 'flightsPerYear', value)}
+                />
+              </SectionPanel>
 
-              <Card as="section">
-                <h3 className="text-xl font-black">Lifestyle</h3>
+              <SectionPanel title="Lifestyle">
                 <div className="mt-5 grid gap-4">
                   <SelectField
                     id="plastic"
@@ -123,7 +115,7 @@ export default function AssessmentPage({ assessment, updateAssessment, resetAsse
                     onChange={(value) => updateAssessment('lifestyle', 'waterUsage', value)}
                   />
                 </div>
-              </Card>
+              </SectionPanel>
             </div>
           </div>
 

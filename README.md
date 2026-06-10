@@ -1,5 +1,7 @@
 # EcoBuddy AI
 
+![Coverage](https://img.shields.io/badge/coverage-96.52%25-brightgreen) ![Tests](https://img.shields.io/badge/tests-46%20passed-brightgreen)
+
 EcoBuddy AI is a React-powered carbon footprint awareness platform that delivers compact sustainability coaching without changing the existing user experience.
 
 ## Project Overview
@@ -142,10 +144,10 @@ VITE_GEMINI_API_KEY=your_gemini_api_key_here
 
 ## Testing & Quality Assurance
 
-- 31 Automated Tests
+- 46 Automated Tests
 - Vitest + React Testing Library
-- 90.96% Statement Coverage
-- 90.38% Branch Coverage
+- 96.52% Statement Coverage
+- 89.34% Branch Coverage
 
 ### Coverage Report
 

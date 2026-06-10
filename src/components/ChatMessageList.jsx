@@ -61,7 +61,7 @@ ChatMessageList.propTypes = {
     }),
   ).isRequired,
   loading: PropTypes.bool.isRequired,
-  listRef: PropTypes.shape({ current: PropTypes.instanceOf(Element) }),
+  listRef: PropTypes.shape({ current: PropTypes.any }),
 };
 
 ChatMessageList.defaultProps = {

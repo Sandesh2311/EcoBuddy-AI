@@ -27,6 +27,10 @@ describe('DashboardPage', () => {
 
   it('renders dashboard summary and challenge interactions', () => {
     const toggleChallenge = vi.fn();
+    const assessmentHistory = [
+      { totalTonnes: 4.8, total: 4800, category: 'Moderate', ecoScore: 60, highestSource: { key: 'transportation', value: 1200 } },
+      { totalTonnes: 4.2, total: 4200, category: 'Moderate', ecoScore: 65, highestSource: { key: 'transportation', value: 1200 } },
+    ];
 
     render(
       <DashboardPage
@@ -34,11 +38,14 @@ describe('DashboardPage', () => {
         recommendations={recommendations}
         completedChallenges={completedChallenges}
         toggleChallenge={toggleChallenge}
+        assessmentHistory={assessmentHistory}
       />,
     );
 
     expect(screen.getByText('Your carbon intelligence hub')).toBeInTheDocument();
     expect(screen.getByText('Why this matters')).toBeInTheDocument();
+    expect(screen.getByText('Your Sustainability Journey')).toBeInTheDocument();
+    expect(screen.getByText('Potential reduction')).toBeInTheDocument();
     expect(screen.getByText('Top 3 Actions For You')).toBeInTheDocument();
     expect(screen.getByText('More personalized recommendations')).toBeInTheDocument();
     expect(screen.getByText('Weekly challenges')).toBeInTheDocument();

@@ -1,18 +1,24 @@
 import { useState } from 'react';
 import { Bot, Gauge, Home, Leaf, Menu, X } from 'lucide-react';
 import { useEcoBuddy } from './hooks/useEcoBuddy';
+import { NAV_PAGES } from './config/appConfig';
 import HomePage from './pages/HomePage';
 import AssessmentPage from './pages/AssessmentPage';
 import DashboardPage from './pages/DashboardPage';
 import CoachPage from './pages/CoachPage';
 import ErrorBoundary from './components/ErrorBoundary';
 
-const pages = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'assessment', label: 'Assessment', icon: Leaf },
-  { id: 'dashboard', label: 'Dashboard', icon: Gauge },
-  { id: 'coach', label: 'AI Coach', icon: Bot },
-];
+const ICONS = {
+  home: Home,
+  assessment: Leaf,
+  dashboard: Gauge,
+  coach: Bot,
+};
+
+const pages = NAV_PAGES.map((page) => ({
+  ...page,
+  icon: ICONS[page.id],
+}));
 
 export default function App() {
   const eco = useEcoBuddy();

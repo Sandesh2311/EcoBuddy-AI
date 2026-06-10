@@ -1,4 +1,11 @@
 import { buildRecommendations } from '../utils/recommendations';
+import { AI_SERVICE_CONFIG } from '../config/appConfig';
+import { FUZZY_MATCH_THRESHOLD } from '../constants/aiResponses';
+
+/**
+ * @typedef {import('./AIService').AIRequestPayload} AIRequestPayload
+ * @typedef {import('./AIService').AIResponse} AIResponse
+ */
 
 const PREDEFINED_RESPONSES = {
   'what is a carbon footprint':
@@ -209,14 +216,30 @@ function getFuzzyResponse(normalizedMessage) {
     }
   }
 
-  return bestScore >= 0.65 ? PREDEFINED_RESPONSES[bestMatch] : null;
+  return bestScore >= FUZZY_MATCH_THRESHOLD ? PREDEFINED_RESPONSES[bestMatch] : null;
 }
 
 const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
 const RETRYABLE_STATUS_CODES = new Set([429, 500, 502, 503, 504]);
+const REQUEST_TIMEOUT_MS = 7000;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function getApiKey() {
+  return globalThis.process?.env?.VITE_GEMINI_API_KEY ?? import.meta.env.VITE_GEMINI_API_KEY;
+}
+
+async function fetchWithTimeout(resource, options = {}) {
+  const controller = new AbortController();
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    return await fetch(resource, { ...options, signal: controller.signal });
+  } finally {
+    globalThis.clearTimeout(timeoutId);
+  }
+}
 
 /**
  * Normalize text for local keyword matching and fuzzy matching.
@@ -313,7 +336,7 @@ export async function askGemini({ message, assessment, result }) {
     return { text: localResponse, fallback: false };
   }
 
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+  const apiKey = getApiKey();
 
   if (!apiKey) {
     return {
@@ -332,9 +355,9 @@ export async function askGemini({ message, assessment, result }) {
       },
     ],
     generationConfig: {
-      temperature: 0.6,
-      topP: 0.9,
-      maxOutputTokens: 420,
+      temperature: AI_SERVICE_CONFIG.temperature,
+      topP: AI_SERVICE_CONFIG.topP,
+      maxOutputTokens: AI_SERVICE_CONFIG.maxOutputTokens,
     },
   });
 
@@ -342,29 +365,39 @@ export async function askGemini({ message, assessment, result }) {
 
   for (const model of GEMINI_MODELS) {
     for (let attempt = 0; attempt < 3; attempt += 1) {
-      const response = await fetch(`${GEMINI_BASE_URL}/${model}:generateContent`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,
-    },
-        body,
-      });
+        let response;
+        try {
+          response = await fetchWithTimeout(`${GEMINI_BASE_URL}/${model}:generateContent`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey,
+            },
+            body,
+          });
+        } catch {
+          if (attempt < 2) {
+            await wait(700 * (attempt + 1));
+            continue;
+          }
 
-      if (!response.ok) {
-        const errorBody = await response.text();
-        lastError = new Error(
-          `Gemini ${model} failed with HTTP ${response.status}. ${errorBody}`,
-        );
-
-        if (RETRYABLE_STATUS_CODES.has(response.status)) {
-          await wait(700 * (attempt + 1));
-          continue;
+          lastError = new Error(`Gemini ${model} request timed out or returned a network error.`);
+          break;
         }
 
-        throw lastError;
-      }
+        if (!response.ok) {
+          const errorBody = await response.text();
+          lastError = new Error(
+            `Gemini ${model} failed with HTTP ${response.status}. ${errorBody}`,
+          );
 
+          if (RETRYABLE_STATUS_CODES.has(response.status)) {
+            await wait(700 * (attempt + 1));
+            continue;
+          }
+
+          throw lastError;
+        }
       const data = await response.json();
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
@@ -379,3 +412,13 @@ export async function askGemini({ message, assessment, result }) {
 
   throw lastError ?? new Error('Gemini is temporarily unavailable. Please try again.');
 }
+
+/**
+ * Concrete Gemini service implementation following the AIService contract.
+ * @type {import('./AIService').AIService}
+ */
+export const GeminiService = {
+  ask: askGemini,
+};
+
+export const aiService = GeminiService;

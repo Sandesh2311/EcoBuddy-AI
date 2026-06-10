@@ -1,3 +1,31 @@
+/**
+ * @typedef {Object} AssessmentInput
+ * @property {Object} transportation
+ * @property {number} transportation.dailyDistanceKm
+ * @property {string} transportation.vehicleType
+ * @property {Object} electricity
+ * @property {number} electricity.monthlyKwh
+ * @property {number} electricity.acHoursPerDay
+ * @property {number} electricity.appliances
+ * @property {Object} food
+ * @property {string} food.dietType
+ * @property {Object} flights
+ * @property {number} flights.flightsPerYear
+ * @property {Object} lifestyle
+ * @property {string} lifestyle.plasticUsage
+ * @property {string} lifestyle.waterUsage
+ */
+
+/**
+ * @typedef {Object} FootprintResult
+ * @property {number} total
+ * @property {number} totalTonnes
+ * @property {'Low'|'Moderate'|'High'} category
+ * @property {number} ecoScore
+ * @property {Object} breakdown
+ * @property {{key:string,value:number}} highestSource
+ */
+
 import {
   DEFAULT_ASSESSMENT,
   DIET_ANNUAL_KG,

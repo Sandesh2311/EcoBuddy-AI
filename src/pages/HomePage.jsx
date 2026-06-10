@@ -2,6 +2,7 @@ import { ArrowRight, Bot, CheckCircle2, Leaf, Sparkles } from 'lucide-react';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import SectionHeader from '../components/SectionHeader';
+import StatusStats from '../components/StatusStats';
 import { features } from '../data/features';
 
 export default function HomePage({ navigate, result }) {
@@ -29,18 +30,14 @@ export default function HomePage({ navigate, result }) {
                 Ask AI Coach <Bot size={18} aria-hidden="true" />
               </Button>
             </div>
-            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-3">
-              {[
-                ['Score', `${result.ecoScore}/100`],
-                ['Footprint', `${result.totalTonnes}t`],
-                ['Category', result.category],
-              ].map(([label, value]) => (
-                <div key={label} className="rounded-lg border border-white/70 bg-white/65 p-4 shadow-sm backdrop-blur">
-                  <dt className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{label}</dt>
-                  <dd className="mt-2 text-xl font-black text-forest">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <StatusStats
+              className="mt-10 max-w-xl grid-cols-3 gap-3"
+              items={[
+                { label: 'Score', value: `${result.ecoScore}/100` },
+                { label: 'Footprint', value: `${result.totalTonnes}t` },
+                { label: 'Category', value: result.category },
+              ]}
+            />
           </div>
 
           <div className="relative pb-12 lg:pb-0">

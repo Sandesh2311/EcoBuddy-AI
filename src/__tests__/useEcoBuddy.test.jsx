@@ -1,5 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
-import { useState } from 'react';
+import { act, render, waitFor } from '@testing-library/react';
 import { useEcoBuddy } from '../hooks/useEcoBuddy';
 
 function HookTester({ onReady }) {
@@ -72,5 +71,19 @@ describe('useEcoBuddy hook', () => {
     await waitFor(() => {
       expect(hookState.assessment.transportation.dailyDistanceKm).toBe(12);
     });
+  });
+
+  it('continues with defaults when localStorage throws during load', async () => {
+    const getItemSpy = vi.spyOn(globalThis.Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('Storage failure');
+    });
+
+    let hookState;
+    render(<HookTester onReady={(value) => { hookState = value; }} />);
+
+    await waitFor(() => expect(hookState).toBeDefined());
+    expect(hookState.assessment.transportation.dailyDistanceKm).toBe(12);
+
+    getItemSpy.mockRestore();
   });
 });

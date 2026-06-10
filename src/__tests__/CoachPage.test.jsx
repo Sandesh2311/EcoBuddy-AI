@@ -1,24 +1,28 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { vi } from 'vitest';
-
-vi.mock('../services/gemini', () => ({ askGemini: vi.fn() }));
-import * as gemini from '../services/gemini';
 import CoachPage from '../pages/CoachPage';
 
-const askGeminiMock = gemini.askGemini;
-
-function CoachWrapper({ result, assessment }) {
-  const [chatMessages, setChatMessages] = useState([
+function CoachWrapper({ result, onSend }) {
+  const chatMessages = [
     { id: 'welcome', role: 'assistant', text: 'Hello from EcoBuddy.' },
-  ]);
+  ];
+  const [input, setInput] = useState('');
 
   return (
     <CoachPage
-      assessment={assessment}
       result={result}
       chatMessages={chatMessages}
-      setChatMessages={setChatMessages}
+      listRef={{ current: null }}
+      loading={false}
+      error=""
+      input={input}
+      setInput={setInput}
+      sendMessage={onSend}
+      handleSubmit={(event) => {
+        event.preventDefault();
+        onSend();
+      }}
     />
   );
 }
@@ -43,36 +47,33 @@ describe('CoachPage', () => {
 
   beforeEach(() => {
     HTMLElement.prototype.scrollTo = vi.fn();
-    vi.spyOn(global.crypto, 'randomUUID').mockReturnValue('test-id');
   });
 
   afterEach(() => {
     HTMLElement.prototype.scrollTo = originalScrollTo;
     vi.restoreAllMocks();
-    askGeminiMock.mockReset();
   });
 
-  it('renders the AI coach and sends a message successfully', async () => {
-    askGeminiMock.mockResolvedValueOnce({ text: 'Try walking more.' });
+  it('renders the AI coach and calls sendMessage when the form submits', () => {
+    const sendMessage = vi.fn();
 
-    render(<CoachWrapper assessment={assessment} result={result} />);
+    render(<CoachWrapper assessment={assessment} result={result} onSend={sendMessage} />);
 
     fireEvent.change(screen.getByPlaceholderText(/Ask about travel, diet, energy/i), {
       target: { value: 'What should I change?' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Send/i }));
 
-    await waitFor(() => expect(screen.getByText('Try walking more.')).toBeInTheDocument());
-    expect(askGeminiMock).toHaveBeenCalledWith({ message: 'What should I change?', assessment, result });
+    expect(sendMessage).toHaveBeenCalled();
   });
 
-  it('shows an error state when Gemini fails', async () => {
-    askGeminiMock.mockRejectedValueOnce(new Error('Gemini unreachable'));
+  it('passes prompt button text into sendMessage', () => {
+    const sendMessage = vi.fn();
 
-    render(<CoachWrapper assessment={assessment} result={result} />);
+    render(<CoachWrapper assessment={assessment} result={result} onSend={sendMessage} />);
+
     fireEvent.click(screen.getByRole('button', { name: /How can I reduce my footprint\?/i }));
 
-    await waitFor(() => expect(screen.getByText(/Gemini unreachable/i)).toBeInTheDocument());
-    expect(screen.getByText(/focus on transportation/i)).toBeInTheDocument();
+    expect(sendMessage).toHaveBeenCalledWith('How can I reduce my footprint?');
   });
 });
