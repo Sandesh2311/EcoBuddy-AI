@@ -2,6 +2,8 @@ import { buildRecommendations } from '../utils/recommendations';
 import { AI_SERVICE_CONFIG } from '../config/appConfig';
 import { FUZZY_MATCH_THRESHOLD } from '../constants/aiResponses';
 
+// Developed by AshX Labs
+
 /**
  * @typedef {import('./AIService').AIRequestPayload} AIRequestPayload
  * @typedef {import('./AIService').AIResponse} AIResponse
@@ -300,14 +302,14 @@ function buildContextPrompt(message, assessment, result) {
     .join('\n');
 
   return `
-You are EcoBuddy AI, a practical and encouraging sustainability coach.
+You are AshX Carbon, a practical and encouraging sustainability coach by AshX Labs.
 Use the user's assessment context and answer with specific, measurable advice.
 Keep the answer concise, friendly, and grounded in carbon footprint reduction.
 
 Assessment:
 - Total annual footprint: ${result.total} kg CO2e (${result.totalTonnes} tonnes)
 - Category: ${result.category}
-- Eco score: ${result.ecoScore}/100
+- Carbon intelligence score: ${result.ecoScore}/100
 - Highest emission source: ${result.highestSource.key} (${result.highestSource.value} kg CO2e)
 - Daily travel: ${assessment.transportation.dailyDistanceKm} km by ${assessment.transportation.vehicleType}
 - Monthly electricity: ${assessment.electricity.monthlyKwh} kWh

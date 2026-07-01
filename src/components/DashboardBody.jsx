@@ -108,10 +108,10 @@ export default function DashboardBody({ result, recommendations, completedChalle
         />
         <MetricCard
           icon={Award}
-          label="Eco score"
+          label="Carbon score"
           value={`${result.ecoScore}/100`}
           helper={
-            <span title="Eco score converts your total footprint into a simple 0-100 measure for easier tracking.">
+            <span title="Carbon score converts your total footprint into a simple 0-100 measure for easier tracking.">
               {result.category} footprint category
             </span>
           }

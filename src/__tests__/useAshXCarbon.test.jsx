@@ -1,13 +1,13 @@
 import { act, render, waitFor } from '@testing-library/react';
-import { useEcoBuddy } from '../hooks/useEcoBuddy';
+import { useAshXCarbon } from '../hooks/useAshXCarbon';
 
 function HookTester({ onReady }) {
-  const hookState = useEcoBuddy();
+  const hookState = useAshXCarbon();
   onReady(hookState);
   return null;
 }
 
-describe('useEcoBuddy hook', () => {
+describe('useAshXCarbon hook', () => {
   beforeEach(() => {
     localStorage.clear();
   });
@@ -25,7 +25,7 @@ describe('useEcoBuddy hook', () => {
       chatMessages: [{ id: 'welcome', role: 'assistant', text: 'Hello' }],
     };
 
-    localStorage.setItem('ecobuddy-state-v1', JSON.stringify(saved));
+    localStorage.setItem('ashx-carbon-state-v1', JSON.stringify(saved));
 
     let hookState;
     render(<HookTester onReady={(value) => { hookState = value; }} />);
@@ -37,7 +37,7 @@ describe('useEcoBuddy hook', () => {
     });
 
     await waitFor(() => {
-      const stored = JSON.parse(localStorage.getItem('ecobuddy-state-v1'));
+      const stored = JSON.parse(localStorage.getItem('ashx-carbon-state-v1'));
       expect(stored.assessment.transportation.dailyDistanceKm).toBe(10);
     });
   });
@@ -53,7 +53,7 @@ describe('useEcoBuddy hook', () => {
     });
 
     await waitFor(() => {
-      const stored = JSON.parse(localStorage.getItem('ecobuddy-state-v1'));
+      const stored = JSON.parse(localStorage.getItem('ashx-carbon-state-v1'));
       expect(stored.completedChallenges.recycle).toBe(true);
     });
   });

@@ -1,6 +1,6 @@
 # Architecture
 
-EcoBuddy AI is built as a client-side single-page application with a small, focused service layer and state management hook.
+AshX Carbon is built as a client-side single-page application with a small, focused service layer and state management hook.
 
 ## Key layers
 
@@ -8,14 +8,14 @@ EcoBuddy AI is built as a client-side single-page application with a small, focu
   - Root component for page navigation and layout
   - Uses `ErrorBoundary` to catch runtime rendering problems and preserve the user experience
 
-- `src/hooks/useEcoBuddy.js`
+- `src/hooks/useAshXCarbon.js`
   - Central application state layer
   - Persists assessment state, chat history, and challenge completion via `localStorage`
   - Computes carbon footprint results and recommendations using utility modules
 
 - `src/utils/carbonCalculator.js`
   - Contains emission factors and footprint calculation logic
-  - Calculates per-category emissions, total footprint, eco score, and source ranking
+  - Calculates per-category emissions, total footprint, carbon intelligence score, and source ranking
 
 - `src/utils/recommendations.js`
   - Generates clear coaching recommendations from the highest emission source
@@ -33,8 +33,8 @@ EcoBuddy AI is built as a client-side single-page application with a small, focu
 
 1. User starts the app in the browser.
 2. `App.jsx` renders the selected page and wraps it in `ErrorBoundary`.
-3. `useEcoBuddy` manages the assessment data and live results.
-4. `carbonCalculator.js` computes emissions and eco score.
+3. `useAshXCarbon` manages the assessment data and live results.
+4. `carbonCalculator.js` computes emissions and carbon intelligence score.
 5. `recommendations.js` builds a prioritized recommendation list.
 6. `gemini.js` resolves local response patterns or calls Gemini when configured.
 

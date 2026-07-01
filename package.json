@@ -1,9 +1,9 @@
 {
-  "name": "ecobuddy-ai",
+  "name": "ashx-carbon",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "AI-powered carbon footprint awareness platform built with React, Vite, TailwindCSS, Recharts, Lucide React, and Gemini.",
+  "description": "AshX Carbon is an AI-powered carbon footprint intelligence platform by AshX Labs.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

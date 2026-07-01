@@ -14,7 +14,7 @@ describe('HomePage', () => {
     const navigate = vi.fn();
     render(<HomePage navigate={navigate} result={result} />);
 
-    expect(screen.getByText('EcoBuddy AI')).toBeInTheDocument();
+    expect(screen.getByText('AshX Carbon')).toBeInTheDocument();
     expect(screen.getByText('Start assessment')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Start assessment/i }));

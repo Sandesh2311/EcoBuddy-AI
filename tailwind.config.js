@@ -4,18 +4,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
-        forest: '#14532d',
-        moss: '#4d7c0f',
-        mint: '#bbf7d0',
+        forest: '#16a34a',
+        moss: '#22c55e',
+        mint: '#86efac',
         ocean: '#0e7490',
         ember: '#f97316',
-        ink: '#102018',
+        ink: '#0F172A',
+        carbon: '#020617',
       },
       boxShadow: {
-        glow: '0 24px 80px rgba(20, 83, 45, 0.18)',
+        glow: '0 24px 80px rgba(22, 163, 74, 0.20)',
       },
       animation: {
         float: 'float 7s ease-in-out infinite',

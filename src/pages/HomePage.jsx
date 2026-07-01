@@ -1,4 +1,4 @@
-import { ArrowRight, Bot, CheckCircle2, Leaf, Sparkles } from 'lucide-react';
+import { ArrowRight, Bot, CheckCircle2, LineChart, Sparkles } from 'lucide-react';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import SectionHeader from '../components/SectionHeader';
@@ -16,10 +16,10 @@ export default function HomePage({ navigate, result }) {
               AI-powered carbon footprint awareness
             </div>
             <h1 className="mt-7 max-w-4xl text-5xl font-black tracking-tight text-ink sm:text-6xl lg:text-7xl">
-              EcoBuddy AI
+              AshX Carbon
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-700">
-              Your personal sustainability coach for estimating emissions, understanding lifestyle impact,
+              Smart Carbon Intelligence for estimating emissions, understanding lifestyle impact,
               and turning climate awareness into practical weekly action.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -46,7 +46,7 @@ export default function HomePage({ navigate, result }) {
             <Card className="relative animate-float p-0">
               <div className="grid gap-0 overflow-hidden rounded-lg md:grid-cols-2">
                 <div className="bg-forest p-7 text-white">
-                  <Leaf size={34} aria-hidden="true" />
+                  <LineChart size={34} aria-hidden="true" />
                   <p className="mt-8 text-sm font-bold uppercase tracking-[0.18em] text-mint">Current insight</p>
                   <p className="mt-3 text-3xl font-black">{result.highestSource.key}</p>
                   <p className="mt-4 text-sm leading-6 text-green-50">
@@ -75,7 +75,7 @@ export default function HomePage({ navigate, result }) {
           <SectionHeader
             eyebrow="Platform"
             title="Everything needed for carbon-aware decisions"
-            description="EcoBuddy brings the calculator, dashboard, recommendations, challenges, and AI coach into one responsive experience."
+            description="AshX Carbon brings the calculator, dashboard, recommendations, challenges, and AI coach into one responsive experience."
             align="center"
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -93,6 +93,28 @@ export default function HomePage({ navigate, result }) {
       </section>
 
       <section className="px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-12 max-w-7xl">
+          <div className="rounded-lg bg-white/80 px-6 py-10 shadow-glow ring-1 ring-forest/10 sm:px-10">
+            <SectionHeader
+              eyebrow="About"
+              title="AI-powered carbon footprint intelligence"
+              description="AshX Carbon is an AI-powered carbon footprint intelligence platform developed by AshX Labs."
+            />
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                'Understand emissions',
+                'Track sustainability progress',
+                'Reduce carbon footprint',
+                'Receive AI-powered recommendations',
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3 rounded-lg bg-slate-50 p-4 text-sm font-bold text-slate-700">
+                  <CheckCircle2 className="text-forest" size={19} aria-hidden="true" />
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
         <div className="mx-auto max-w-7xl rounded-lg bg-ink px-6 py-10 text-white shadow-glow sm:px-10">
           <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
@@ -103,7 +125,7 @@ export default function HomePage({ navigate, result }) {
                 priorities instead of generic climate advice.
               </p>
             </div>
-            <Button className="bg-white text-forest hover:bg-mint" onClick={() => navigate('assessment')}>
+            <Button className="bg-[#16a34a] text-white hover:bg-[#15803d] focus-visible:ring-[#86efac]" onClick={() => navigate('assessment')}>
               Calculate now <ArrowRight size={18} aria-hidden="true" />
             </Button>
           </div>

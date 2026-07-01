@@ -41,7 +41,7 @@ describe('carbon calculator utilities', () => {
     expect(getFootprintCategory(6000)).toBe('High');
   });
 
-  it('calculates eco score within bounds and clamps values', () => {
+  it('calculates carbon intelligence score within bounds and clamps values', () => {
     expect(calculateEcoScore(3750)).toBe(50);
     expect(calculateEcoScore(0)).toBe(100);
     expect(calculateEcoScore(20000)).toBe(0);

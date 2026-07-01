@@ -1,7 +1,7 @@
 # Security Hardening Notes
 
 ## Overview
-This document summarizes the security hardening improvements made to the EcoBuddy AI app.
+This document summarizes the security hardening improvements made to the AshX Carbon app.
 
 ## Input Validation
 - User-provided chat prompts are sanitized before being sent to the Gemini API.

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -28,15 +28,15 @@ select {
 }
 
 ::selection {
-  background: #bbf7d0;
-  color: #102018;
+  background: #86efac;
+  color: #0F172A;
 }
 
 @layer components {
   .glass-card {
     border: 1px solid rgba(255, 255, 255, 0.72);
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.54));
-    box-shadow: 0 20px 70px rgba(17, 59, 35, 0.11);
+    box-shadow: 0 20px 70px rgba(15, 23, 42, 0.11);
     backdrop-filter: blur(18px);
   }
 
@@ -58,11 +58,11 @@ select {
 
   .nav-button:hover {
     background: rgba(255, 255, 255, 0.85);
-    color: #14532d;
+    color: #16a34a;
   }
 
   .nav-button:focus-visible {
-    outline: 2px solid #14532d;
+    outline: 2px solid #16a34a;
     outline-offset: 2px;
   }
 
@@ -74,9 +74,9 @@ select {
     transform: translateY(-120%);
     transition: transform 150ms ease-in-out;
     background: #ffffff;
-    border: 1px solid #14532d;
+    border: 1px solid #16a34a;
     border-radius: 999px;
-    color: #14532d;
+    color: #16a34a;
     padding: 0.65rem 1rem;
     text-decoration: none;
     font-weight: 700;
@@ -85,24 +85,24 @@ select {
   .skip-link:focus-visible {
     transform: translateY(0);
     outline: none;
-    box-shadow: 0 0 0 4px rgba(20, 83, 45, 0.35);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.35);
   }
 
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 3px solid #14532d;
+    outline: 3px solid #16a34a;
     outline-offset: 2px;
   }
 
   .nav-button-active {
-    background: #14532d;
+    background: #16a34a;
     color: #fff;
   }
 
   .nav-button-active:hover {
-    background: #166534;
+    background: #22c55e;
     color: #fff;
   }
 
@@ -116,9 +116,9 @@ select {
   }
 
   .chat-assistant {
-    border: 1px solid rgba(20, 83, 45, 0.12);
+    border: 1px solid rgba(22, 163, 74, 0.12);
     background: rgba(255, 255, 255, 0.82);
-    color: #102018;
+    color: #0F172A;
   }
 
   .chat-user {
@@ -131,7 +131,7 @@ select {
     height: 0.45rem;
     width: 0.45rem;
     border-radius: 999px;
-    background: #15803d;
+    background: #16a34a;
     animation: pulseSoft 1.2s ease-in-out infinite;
   }
 

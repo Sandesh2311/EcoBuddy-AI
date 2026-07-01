@@ -154,7 +154,7 @@ export function getFootprintCategory(totalKg) {
 }
 
 /**
- * Convert a total annual emission estimate into a 0-100 eco score.
+ * Convert a total annual emission estimate into a 0-100 carbon intelligence score.
  * @param {number} totalKg
  * @returns {number}
  */

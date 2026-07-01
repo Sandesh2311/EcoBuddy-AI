@@ -1,6 +1,6 @@
 # Testing Guide
 
-EcoBuddy AI uses Vitest and Testing Library for automated verification.
+AshX Carbon uses Vitest and Testing Library for automated verification.
 
 ## Available commands
 
@@ -11,7 +11,7 @@ EcoBuddy AI uses Vitest and Testing Library for automated verification.
 ## What is covered
 
 - Carbon calculator functions
-- Eco score and footprint category logic
+- Carbon intelligence score and footprint category logic
 - Recommendation generation
 - Gemini local response matching
 - Core accessible button rendering

@@ -20,7 +20,7 @@ export default function AssessmentPage({ assessment, updateAssessment, resetAsse
           <SectionHeader
             eyebrow="Assessment"
             title="Map your lifestyle footprint"
-            description="Use realistic estimates. EcoBuddy stores results locally for this session and uses them as context for the AI coach."
+            description="Use realistic estimates. AshX Carbon stores results locally for this session and uses them as context for the AI coach."
           />
           <div className="flex gap-3">
             <Button variant="secondary" onClick={resetAssessment}>

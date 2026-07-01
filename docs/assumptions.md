@@ -1,6 +1,6 @@
 # Assumptions
 
-EcoBuddy AI is designed for awareness, coaching, and hackathon evaluation. The following assumptions were made during development:
+AshX Carbon is designed for awareness, coaching, and hackathon evaluation. The following assumptions were made during development:
 
 - Emission factors are simplified estimates for consumer-level lifestyle categories.
 - The app is a client-side single-page experience that does not require user accounts.

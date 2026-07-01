@@ -11,7 +11,8 @@ export const NAV_PAGES = [
   { id: 'coach', label: 'AI Coach', icon: 'Bot' },
 ];
 
-export const STORAGE_KEY = 'ecobuddy-state-v1';
+export const STORAGE_KEY = 'ashx-carbon-state-v1';
+export const LEGACY_STORAGE_KEYS = ['ecobuddy-state-v1'];
 export const MAX_CHAT_HISTORY = 12;
 export const MAX_ASSESSMENT_HISTORY = 12;
 

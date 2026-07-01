@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Bot, Gauge, Home, Leaf, Menu, X } from 'lucide-react';
-import { useEcoBuddy } from './hooks/useEcoBuddy';
+import { Bot, Gauge, Home, LineChart, Menu, X } from 'lucide-react';
+import { useAshXCarbon } from './hooks/useAshXCarbon';
 import { NAV_PAGES } from './config/appConfig';
 import HomePage from './pages/HomePage';
 import AssessmentPage from './pages/AssessmentPage';
@@ -10,10 +10,12 @@ import ErrorBoundary from './components/ErrorBoundary';
 
 const ICONS = {
   home: Home,
-  assessment: Leaf,
+  assessment: LineChart,
   dashboard: Gauge,
   coach: Bot,
 };
+
+// Developed by AshX Labs
 
 const pages = NAV_PAGES.map((page) => ({
   ...page,
@@ -21,7 +23,7 @@ const pages = NAV_PAGES.map((page) => ({
 }));
 
 export default function App() {
-  const eco = useEcoBuddy();
+  const carbonState = useAshXCarbon();
   const [activePage, setActivePage] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -39,7 +41,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,#e0f7ea,transparent_34%),linear-gradient(135deg,#f8fffb_0%,#edf7f5_48%,#fff8ed_100%)] text-ink">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,#dcfce7,transparent_34%),linear-gradient(135deg,#f8fffb_0%,#edf7f5_48%,#ecfdf5_100%)] text-ink">
       <a
         href="#main-content"
         className="skip-link"
@@ -52,15 +54,18 @@ export default function App() {
             type="button"
             onClick={() => navigate('home')}
             className="flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2"
-            aria-label="EcoBuddy AI home"
+            aria-label="AshX Carbon home"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-forest text-white shadow-glow">
-              <Leaf size={21} aria-hidden="true" />
+            <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-carbon text-white shadow-glow">
+              <img src="/ashxcarbon-logo.png" alt="" className="h-full w-full object-cover" />
             </span>
             <span className="text-left">
-              <span className="block text-lg font-black">EcoBuddy AI</span>
+              <span className="block text-lg font-black">AshX Carbon</span>
               <span className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-forest sm:block">
-                Carbon Coach
+                Smart Carbon Intelligence
+              </span>
+              <span className="hidden text-xs font-semibold text-slate-500 sm:block">
+                by AshX Labs
               </span>
             </span>
           </button>
@@ -113,13 +118,15 @@ export default function App() {
 
       <main id="main-content" tabIndex={-1}>
         <ErrorBoundary>
-          <CurrentPage {...eco} navigate={navigate} />
+          <CurrentPage {...carbonState} navigate={navigate} />
         </ErrorBoundary>
       </main>
 
-      <footer className="border-t border-white/70 bg-white/75 py-4">
+      <footer className="border-t border-white/70 bg-white/75 py-6">
         <div className="mx-auto max-w-7xl px-4 text-sm text-slate-600 sm:px-6 lg:px-8">
-          EcoBuddy AI provides accessible carbon footprint tracking and reduction guidance for everyday users.
+          <p className="font-black text-ink">Powered by AshX Labs</p>
+          <p className="mt-1 font-semibold text-forest">Innovate &bull; Build &bull; Impact</p>
+          <p className="mt-1">&copy; AshX Labs</p>
         </div>
       </footer>
     </div>

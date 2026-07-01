@@ -39,7 +39,7 @@ export default function ChatMessageList({ chatMessages, loading, listRef }) {
               <Bot size={18} aria-hidden="true" />
             </span>
             <div className="chat-bubble chat-assistant">
-              <span className="inline-flex gap-1" aria-label="EcoBuddy is typing">
+              <span className="inline-flex gap-1" aria-label="AshX Carbon is typing">
                 <span className="typing-dot" />
                 <span className="typing-dot animation-delay-150" />
                 <span className="typing-dot animation-delay-300" />

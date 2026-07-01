@@ -23,7 +23,7 @@ export const features = [
   },
   {
     icon: LineChart,
-    title: 'Eco score',
+    title: 'Carbon intelligence score',
     description: 'Translate emissions into a simple score that makes progress easy to understand.',
   },
   {

@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
-import * as useEcoBuddyModule from '../hooks/useEcoBuddy';
+import * as useAshXCarbonModule from '../hooks/useAshXCarbon';
 import App from '../App';
 
-const stubEcoBuddy = {
+const stubAshXCarbon = {
   assessment: {
     transportation: { dailyDistanceKm: 12, vehicleType: 'bus' },
     electricity: { monthlyKwh: 180, acHoursPerDay: 3, appliances: 8 },
@@ -36,7 +36,7 @@ const stubEcoBuddy = {
 
 describe('App navigation', () => {
   beforeEach(() => {
-    vi.spyOn(useEcoBuddyModule, 'useEcoBuddy').mockReturnValue(stubEcoBuddy);
+    vi.spyOn(useAshXCarbonModule, 'useAshXCarbon').mockReturnValue(stubAshXCarbon);
     window.scrollTo = vi.fn();
   });
 
@@ -47,7 +47,7 @@ describe('App navigation', () => {
   it('renders the home page by default and switches pages on navigation', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: /EcoBuddy AI/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /AshX Carbon/i })).toBeInTheDocument();
     expect(screen.getByText(/AI-powered carbon footprint awareness/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Dashboard/i }));

@@ -23,7 +23,7 @@ export default function CoachPage({
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="AI Coach"
-          title="Ask EcoBuddy for contextual advice"
+          title="Ask AshX Carbon for contextual advice"
           description="The assistant remembers your assessment during the session and uses it to tailor recommendations."
         />
 
@@ -54,7 +54,7 @@ export default function CoachPage({
 
           <Card className="p-0">
             <div className="border-b border-white/70 p-5">
-              <h3 className="text-xl font-black">EcoBuddy Chat</h3>
+              <h3 className="text-xl font-black">AshX Carbon Chat</h3>
               <PromptButtonList prompts={SUGGESTED_COACH_PROMPTS} onSelect={sendMessage} />
             </div>
 
@@ -66,7 +66,7 @@ export default function CoachPage({
 
             <form onSubmit={handleSubmit} className="flex gap-3 border-t border-white/70 p-4">
               <label className="sr-only" htmlFor="coachMessage">
-                Message EcoBuddy
+                Message AshX Carbon
               </label>
               <input
                 id="coachMessage"
@@ -82,7 +82,7 @@ export default function CoachPage({
                 className="min-h-11 flex-1 rounded-lg border border-slate-200 bg-white px-4 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
               />
               <p id="coachMessageHelp" className="sr-only">
-                Send a question to EcoBuddy for personalized sustainability advice.
+                Send a question to AshX Carbon for personalized sustainability advice.
               </p>
               <Button type="submit" disabled={loading || !input.trim()} className="disabled:cursor-not-allowed disabled:opacity-50" aria-label="Send chat message">
                 <Send size={17} aria-hidden="true" />

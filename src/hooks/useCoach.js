@@ -12,7 +12,7 @@ const DEFAULT_MESSAGES = [
   {
     id: 'welcome',
     role: 'assistant',
-    text: 'Hi, I am EcoBuddy AI. Complete the assessment, then ask me how to reduce your footprint.',
+    text: 'Hi, I am AshX Carbon. Complete the assessment, then ask me how to reduce your footprint.',
   },
 ];
 

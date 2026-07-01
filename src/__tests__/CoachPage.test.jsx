@@ -5,7 +5,7 @@ import CoachPage from '../pages/CoachPage';
 
 function CoachWrapper({ result, onSend }) {
   const chatMessages = [
-    { id: 'welcome', role: 'assistant', text: 'Hello from EcoBuddy.' },
+    { id: 'welcome', role: 'assistant', text: 'Hello from AshX Carbon.' },
   ];
   const [input, setInput] = useState('');
 

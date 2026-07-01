@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { weeklyChallenges } from '../data/challenges';
-import { STORAGE_KEY, MAX_CHAT_HISTORY, MAX_ASSESSMENT_HISTORY } from '../config/appConfig';
+import { STORAGE_KEY, LEGACY_STORAGE_KEYS, MAX_CHAT_HISTORY, MAX_ASSESSMENT_HISTORY } from '../config/appConfig';
 import { useAssessment } from './useAssessment';
 import { useCoach } from './useCoach';
 import { useRecommendations } from './useRecommendations';
@@ -10,7 +10,9 @@ const defaultCompleted = Object.fromEntries(weeklyChallenges.map((challenge) => 
 
 function loadState() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = [STORAGE_KEY, ...LEGACY_STORAGE_KEYS]
+      .map((key) => localStorage.getItem(key))
+      .find(Boolean);
     return stored ? sanitizeSavedState(JSON.parse(stored)) : null;
   } catch {
     return null;
@@ -42,9 +44,10 @@ function shouldAddHistory(currentHistory, nextEntry) {
 }
 
 /**
+ * Developed by AshX Labs.
  * Consolidated application state for assessment, recommendations, coach, and challenges.
  */
-export function useEcoBuddy() {
+export function useAshXCarbon() {
   const saved = loadState();
 
   const assessmentState = useAssessment(saved?.assessment);

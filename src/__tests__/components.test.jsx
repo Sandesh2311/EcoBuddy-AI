@@ -14,14 +14,14 @@ describe('accessible UI primitives', () => {
   it('renders chat messages for user and assistant avatars and displays typing state', () => {
     const messages = [
       { id: '1', role: 'assistant', text: 'Hello there!' },
-      { id: '2', role: 'user', text: 'Hi EcoBuddy' },
+      { id: '2', role: 'user', text: 'Hi AshX Carbon' },
     ];
 
     render(<ChatMessageList chatMessages={messages} loading listRef={{ current: null }} />);
 
     expect(screen.getByText('Hello there!')).toBeInTheDocument();
-    expect(screen.getByText('Hi EcoBuddy')).toBeInTheDocument();
-    expect(screen.getByLabelText('EcoBuddy is typing')).toBeInTheDocument();
+    expect(screen.getByText('Hi AshX Carbon')).toBeInTheDocument();
+    expect(screen.getByLabelText('AshX Carbon is typing')).toBeInTheDocument();
   });
 
   it('renders session summary data correctly', () => {
@@ -44,13 +44,13 @@ describe('accessible UI primitives', () => {
 
   it('renders status stats entries with labels and values', () => {
     const items = [
-      { label: 'Eco score', value: '92' },
+      { label: 'Carbon score', value: '92' },
       { label: 'Saved', value: '12kg' },
     ];
 
     render(<StatusStats items={items} className="custom-stats" />);
 
-    expect(screen.getByText('Eco score')).toBeInTheDocument();
+    expect(screen.getByText('Carbon score')).toBeInTheDocument();
     expect(screen.getByText('92')).toBeInTheDocument();
     expect(screen.getByText('Saved')).toBeInTheDocument();
     expect(screen.getByText('12kg')).toBeInTheDocument();
